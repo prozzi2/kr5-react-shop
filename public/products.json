@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "Рука «Титан» — правая мужская",
+    "category": "Для армрестлинга",
+    "price": 32000,
+    "rating": 4.9,
+    "isAvailable": true,
+    "image": "/images/pravaya_ruka.webp",
+    "description": "Флагман магазина: усиленное предплечье, мёртвый хват и запас прочности на целый турнирный сезон."
+  },
+  {
+    "id": 2,
+    "title": "Рука «Титан» — левая мужская",
+    "category": "Для армрестлинга",
+    "price": 31000,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "/images/levaya_ruka.webp",
+    "description": "Левая версия флагмана для тех, кто борется на обе руки. Тот же мёртвый хват и усиленное предплечье."
+  },
+  {
+    "id": 3,
+    "title": "Рука «Валькирия» — правая женская",
+    "category": "Для армрестлинга",
+    "price": 21000,
+    "rating": 4.8,
+    "isAvailable": true,
+    "image": "/images/prav_zhenskaya_ruka.webp",
+    "description": "Лёгкая и быстрая рука для женского армрестлинга: резкий старт и цепкая кисть."
+  },
+  {
+    "id": 4,
+    "title": "Рука «Валькирия» — левая женская",
+    "category": "Для армрестлинга",
+    "price": 20400,
+    "rating": 4.6,
+    "isAvailable": true,
+    "image": "/images/lev_zhenskaya_ruka.webp",
+    "description": "Левая «Валькирия» для борьбы на обе руки. Та же быстрая кисть, а сейчас ещё и со скидкой."
+  },
+  {
+    "id": 5,
+    "title": "Рука «Будни» — правая мужская",
+    "category": "На каждый день",
+    "price": 10000,
+    "rating": 4.2,
+    "isAvailable": true,
+    "image": "/images/prav_ruka_kontur.webp",
+    "description": "Надёжная рука на каждый день: открыть банку, донести пакеты. Для армрестлинга не предназначена."
+  },
+  {
+    "id": 6,
+    "title": "Рука «Будни» — левая мужская",
+    "category": "На каждый день",
+    "price": 10000,
+    "rating": 4.1,
+    "isAvailable": false,
+    "image": "/images/lev_ruka_kontur.webp",
+    "description": "Левая рука для повседневных дел. Комплектуется с правой «Будни». Сейчас нет в наличии."
+  },
+  {
+    "id": 7,
+    "title": "Рука «Грация» — правая женская",
+    "category": "На каждый день",
+    "price": 9000,
+    "rating": 4.4,
+    "isAvailable": true,
+    "image": "/images/prav_tonkaya_zhenskaya_ruka.webp",
+    "description": "Изящная рука на каждый день: печатать курсовую, держать кофе и листать конспекты."
+  },
+  {
+    "id": 8,
+    "title": "Рука «Грация» — левая женская",
+    "category": "На каждый день",
+    "price": 8550,
+    "rating": 4.3,
+    "isAvailable": true,
+    "image": "/images/lev_tonkaya_zhenskaya_ruka.webp",
+    "description": "Левая «Грация» в пару к правой: удобно держать телефон, пока правая пишет конспект."
+  },
+  {
+    "id": 9,
+    "title": "Комплект «Титан» — пара мужских рук",
+    "category": "Комплекты",
+    "price": 56700,
+    "rating": 5,
+    "isAvailable": true,
+    "image": "/images/pravaya_ruka.webp",
+    "description": "Правая и левая «Титан» в одной коробке: борьба на обе руки и скидка за комплект."
+  },
+  {
+    "id": 10,
+    "title": "Комплект «Грация» — пара женских рук",
+    "category": "Комплекты",
+    "price": 16200,
+    "rating": 4.5,
+    "isAvailable": false,
+    "image": "/images/prav_tonkaya_zhenskaya_ruka.webp",
+    "description": "Правая и левая «Грация» для бытовых задач. Комплект временно закончился."
+  }
+]
