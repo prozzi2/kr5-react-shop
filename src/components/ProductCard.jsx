@@ -14,6 +14,11 @@ export default function ProductCard({ product, add, details = false }) {
         <small>{category} <b>★ {rating}</b></small>
         {details ? <h1>{title}</h1> : <h3><Link to={url}>{title}</Link></h3>}
         {details && <p>{description}</p>}
+        {details && <dl>
+          {Object.entries(product.specs).map(([label, value]) => (
+            <div className="row" key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>}
         {details && isAvailable && <p>В наличии</p>}
         <div className="row">
           <strong>{price(product.price)}</strong>

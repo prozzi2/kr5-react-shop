@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
-import CatalogPage from './pages/CatalogPage'
+import CatalogPage, { initialFilters } from './pages/CatalogPage'
 import ProductPage from './pages/ProductPage'
 import CartPage from './pages/CartPage'
 import OrderPage from './pages/OrderPage'
@@ -25,16 +26,17 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const [filters, setFilters] = useState(initialFilters)
   const [cart, setCart] = useSavedState('bob-cart', {})
   const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0)
 
   function add(id) {
-    setCart({ ...cart, [id]: (cart[id] || 0) + 1 })
+    setQuantity(id, (cart[id] || 0) + 1)
   }
 
-  function remove(id) {
-    const next = { ...cart }
-    delete next[id]
+  function setQuantity(id, quantity) {
+    const next = { ...cart, [id]: quantity }
+    if (quantity === 0) delete next[id]
     setCart(next)
   }
 
@@ -44,9 +46,9 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage add={add} />} />
-          <Route path="/catalog" element={<CatalogPage add={add} />} />
+          <Route path="/catalog" element={<CatalogPage add={add} filters={filters} setFilters={setFilters} />} />
           <Route path="/catalog/:productId" element={<ProductPage add={add} />} />
-          <Route path="/cart" element={<CartPage cart={cart} remove={remove} />} />
+          <Route path="/cart" element={<CartPage cart={cart} setQuantity={setQuantity} />} />
           <Route path="/order" element={<OrderPage cart={cart} clear={() => setCart({})} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
