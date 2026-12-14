@@ -9,7 +9,8 @@ function validate({ name, email, phone, comment }) {
   const errors = {}
   if (name.trim().length < 2) errors.name = 'Введите имя от двух символов'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'Проверьте e-mail'
-  if (!/^(\+7|7|8)\d{10}$/.test(phone.replace(/[\s()-]/g, ''))) errors.phone = 'Введите номер с +7 или 8 и ещё 10 цифр'
+  const number = phone.replace(/[\s()-]/g, '')
+  if (!/^(\+7|7|8)\d{10}$/.test(number)) errors.phone = 'Введите номер с +7 или 8 и ещё 10 цифр'
   if (comment.trim() && comment.trim().length < 10) errors.comment = 'Введите хотя бы 10 символов'
   return errors
 }
@@ -35,6 +36,10 @@ export default function OrderPage({ cart, clear }) {
     setErrors({ ...errors, [target.name]: '' })
   }
 
+  function field(name) {
+    return { name, value: form[name], error: errors[name], onChange: change }
+  }
+
   function submit(event) {
     event.preventDefault()
     const issues = validate(form)
@@ -56,15 +61,16 @@ export default function OrderPage({ cart, clear }) {
   return (
     <>
       <h1>Заявка</h1>
-      {Object.keys(cart).length > 0 && <CartItems cart={cart} />}
-      <form noValidate onSubmit={submit}>
-        <p>Черновик сохраняется в этом браузере. Используй тестовые данные.</p>
-        <FormField label="Имя" name="name" value={form.name} error={errors.name} onChange={change} />
-        <FormField label="E-mail" name="email" type="email" value={form.email} error={errors.email} onChange={change} />
-        <FormField label="Телефон" name="phone" type="tel" value={form.phone} error={errors.phone} onChange={change} />
-        <FormField label="Комментарий (необязательно)" name="comment" value={form.comment} error={errors.comment} onChange={change} />
-        <button>Подготовить заявку</button>
-      </form>
+      <CartItems cart={cart}>
+        <form noValidate onSubmit={submit}>
+          <p>Черновик сохраняется в этом браузере. Используй тестовые данные.</p>
+          <FormField label="Имя" {...field('name')} />
+          <FormField label="E-mail" type="email" {...field('email')} />
+          <FormField label="Телефон" type="tel" {...field('phone')} />
+          <FormField label="Комментарий (необязательно)" {...field('comment')} />
+          <button>Подготовить заявку</button>
+        </form>
+      </CartItems>
     </>
   )
 }

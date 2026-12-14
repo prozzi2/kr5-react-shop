@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom'
 import { price } from '../components/ProductCard'
 import useProducts from '../useProducts'
 
-export function CartItems({ cart, remove }) {
+export function CartItems({ cart, remove, children }) {
   const { data, status } = useProducts()
+  if (!Object.keys(cart).length) return children
   if (status) return status
   const items = data.filter(item => cart[item.id])
   const total = items.reduce((sum, item) => sum + item.price * cart[item.id], 0)
@@ -17,6 +18,7 @@ export function CartItems({ cart, remove }) {
         </div>
       ))}
       <h2>Итого {price(total)}</h2>
+      {children}
     </>
   )
 }
@@ -26,10 +28,9 @@ export default function CartPage({ cart, remove }) {
     <>
       <h1>Корзина</h1>
       {Object.keys(cart).length ? (
-        <>
-          <CartItems cart={cart} remove={remove} />
+        <CartItems cart={cart} remove={remove}>
           <Link className="button" to="/order">Оформить заявку →</Link>
-        </>
+        </CartItems>
       ) : <p>Корзина пуста. <Link to="/catalog">В каталог</Link></p>}
     </>
   )
